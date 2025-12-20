@@ -66,11 +66,11 @@ const OrdersTable = ({ resultsPerPage, filter }) => {
         <Table>
           <TableHeader>
             <tr>
-              <TableCell>Client</TableCell>
-              <TableCell>Order ID</TableCell>
-              <TableCell>Amount</TableCell>
-              <TableCell>Status</TableCell>
-              <TableCell>Date</TableCell>
+              <TableCell>Cliente</TableCell>
+              <TableCell>ID de Pedido</TableCell>
+              <TableCell>Monto</TableCell>
+              <TableCell>Estado</TableCell>
+              <TableCell>Fecha</TableCell>
             </tr>
           </TableHeader>
           <TableBody>
@@ -106,7 +106,7 @@ const OrdersTable = ({ resultsPerPage, filter }) => {
                         : "neutral"
                     }
                   >
-                    {user.status}
+                    {user.status === "Un-paid" ? "Sin Pagar" : user.status === "Paid" ? "Pagado" : user.status === "Completed" ? "Completado" : user.status}
                   </Badge>
                 </TableCell>
                 <TableCell>
@@ -122,7 +122,7 @@ const OrdersTable = ({ resultsPerPage, filter }) => {
           <Pagination
             totalResults={totalResults}
             resultsPerPage={resultsPerPage}
-            label="Table navigation"
+            label="Navegación de tabla"
             onChange={onPageChange}
           />
         </TableFooter>

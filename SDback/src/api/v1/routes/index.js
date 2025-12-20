@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import authRoutes from './authRoutes';  // Rutas de autenticación
+const productRoutes = require('./productRoutes');  // Rutas de productos
 import config from '../../../config/config';  // Configuración para el URL base
 
 const routerAPI = (app) => {
@@ -10,6 +11,7 @@ const routerAPI = (app) => {
   app.use(api, router);
 
   router.use('/auth', authRoutes);  // Ruta base es /api/v1/auth/login, /api/v1/auth/register
+  router.use('/products', productRoutes);  // Ruta base es /api/v1/products
 
   return router;
 };

@@ -55,7 +55,7 @@ function Header() {
             </div>
             <Input
               className="pl-8 text-gray-700"
-              placeholder="Search for projects"
+              placeholder="Buscar proyectos"
               aria-label="Search"
             />
           </div>
@@ -101,7 +101,7 @@ function Header() {
                 href="/app/chats"
                 className="justify-between"
               >
-                <span>Messages</span>
+                <span>Mensajes</span>
                 <Badge type="danger">13</Badge>
               </DropdownItem>
               <DropdownItem
@@ -109,11 +109,11 @@ function Header() {
                 href="/app/orders"
                 className="justify-between"
               >
-                <span>Sales</span>
+                <span>Ventas</span>
                 <Badge type="danger">2</Badge>
               </DropdownItem>
-              <DropdownItem onClick={() => alert("Alerts!")}>
-                <span>Alerts</span>
+              <DropdownItem onClick={() => alert("Alertas!")}>
+                <span>Alertas</span>
               </DropdownItem>
             </Dropdown>
           </li>
@@ -142,18 +142,18 @@ function Header() {
                   className="w-4 h-4 mr-3"
                   aria-hidden="true"
                 />
-                <span>Profile</span>
+                <span>Perfil</span>
               </DropdownItem>
               <DropdownItem tag="a" href="/app/settings">
                 <OutlineCogIcon className="w-4 h-4 mr-3" aria-hidden="true" />
-                <span>Settings</span>
+                <span>Configuración</span>
               </DropdownItem>
-              <DropdownItem onClick={() => alert("Log out!")}>
+              <DropdownItem onClick={() => alert("Cerrar sesión!")}>
                 <OutlineLogoutIcon
                   className="w-4 h-4 mr-3"
                   aria-hidden="true"
                 />
-                <span>Log out</span>
+                <span>Cerrar sesión</span>
               </DropdownItem>
             </Dropdown>
           </li>

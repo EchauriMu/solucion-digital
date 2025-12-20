@@ -14,15 +14,15 @@ import UsersTable from "../components/UsersTable";
 const Customers = () => {
   return (
     <div>
-      <PageTitle>Manage Customers</PageTitle>
+      <PageTitle>Administrar Clientes</PageTitle>
 
       <div className="grid gap-6 mb-8 md:grid-cols-2">
-        <ChartCard title="User Details">
+        <ChartCard title="Detalles de Usuarios">
           <Line {...lineOptions} />
           <ChartLegend legends={lineLegends} />
         </ChartCard>
 
-        <ChartCard title="Online Visitors">
+        <ChartCard title="Visitantes en Línea">
           <Bar {...realTimeUsersBarOptions} />
           <ChartLegend legends={realTimeUsersBarLegends} />
         </ChartCard>

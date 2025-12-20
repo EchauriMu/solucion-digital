@@ -15,7 +15,7 @@ const Chats = () => {
 
   return (
     <div>
-      {!selectedChat && <PageTitle>Connect with your customers</PageTitle>}
+      {!selectedChat && <PageTitle>Conecta con tus clientes</PageTitle>}
       {selectedChat && (
         <div className="flex items-center mt-6">
           <Avatar className="hidden md:inline-flex" src={selectedChat.avatar} />
@@ -24,7 +24,7 @@ const Chats = () => {
           </p>
 
           <Badge type={selectedChat.state === true ? "success" : "danger"}>
-            {selectedChat.state === true ? "Online" : "Away"}
+            {selectedChat.state === true ? "En línea" : "Ausente"}
           </Badge>
         </div>
       )}
@@ -34,7 +34,7 @@ const Chats = () => {
           {!selectedChat ? (
             <div className="mt-32 flex flex-col justify-center items-center">
               <SelectChatWaiter />
-              <p className="text-gray-600 dark:text-gray-400">Select a chat</p>
+              <p className="text-gray-600 dark:text-gray-400">Selecciona un chat</p>
             </div>
           ) : (
             <div>
@@ -43,7 +43,7 @@ const Chats = () => {
           )}
         </div>
         <div className="">
-          <SectionTitle>Contacts</SectionTitle>
+          <SectionTitle>Contactos</SectionTitle>
           {response.map((user, id) => {
             if (user.messages !== null) {
               return (

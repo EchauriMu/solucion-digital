@@ -19,13 +19,13 @@ import OrdersTable from "../components/OrdersTable";
 function Dashboard() {
   return (
     <>
-      <PageTitle>Dashboard</PageTitle>
+      <PageTitle>Panel de Control</PageTitle>
 
       {/* <CTA /> */}
 
       {/* <!-- Cards --> */}
       <div className="grid gap-6 mb-8 md:grid-cols-2 xl:grid-cols-4">
-        <InfoCard title="Total customers" value="765">
+        <InfoCard title="Total de clientes" value="765">
           <RoundIcon
             icon={PeopleIcon}
             iconColorClass="text-orange-500 dark:text-orange-100"
@@ -34,7 +34,7 @@ function Dashboard() {
           />
         </InfoCard>
 
-        <InfoCard title="Total income" value="$ 6,760.89">
+        <InfoCard title="Ingresos totales" value="$ 6,760.89">
           <RoundIcon
             icon={MoneyIcon}
             iconColorClass="text-green-500 dark:text-green-100"
@@ -43,7 +43,7 @@ function Dashboard() {
           />
         </InfoCard>
 
-        <InfoCard title="New Orders" value="150">
+        <InfoCard title="Nuevos Pedidos" value="150">
           <RoundIcon
             icon={CartIcon}
             iconColorClass="text-blue-500 dark:text-blue-100"
@@ -52,7 +52,7 @@ function Dashboard() {
           />
         </InfoCard>
 
-        <InfoCard title="Unread Chats" value="15">
+        <InfoCard title="Chats sin leer" value="15">
           <RoundIcon
             icon={ChatIcon}
             iconColorClass="text-teal-500 dark:text-teal-100"
@@ -63,18 +63,18 @@ function Dashboard() {
       </div>
 
       <div className="grid gap-6 mb-8 md:grid-cols-2">
-        <ChartCard title="User Analytics">
+        <ChartCard title="Análisis de Usuarios">
           <Line {...lineOptions} />
           <ChartLegend legends={lineLegends} />
         </ChartCard>
 
-        <ChartCard title="Revenue">
+        <ChartCard title="Ingresos">
           <Doughnut {...doughnutOptions} />
           <ChartLegend legends={doughnutLegends} />
         </ChartCard>
       </div>
 
-      <PageTitle>Orders</PageTitle>
+      <PageTitle>Pedidos</PageTitle>
       <OrdersTable resultsPerPage={10} />
     </>
   );

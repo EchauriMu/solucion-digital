@@ -38,10 +38,10 @@ const UsersTable = ({ resultsPerPage, filter }) => {
         <Table>
           <TableHeader>
             <tr>
-              <TableCell>First Name</TableCell>
-              <TableCell>Last Name</TableCell>
-              <TableCell>Email</TableCell>
-              <TableCell>Joined on</TableCell>
+              <TableCell>Nombre</TableCell>
+              <TableCell>Apellido</TableCell>
+              <TableCell>Correo Electrónico</TableCell>
+              <TableCell>Se unió el</TableCell>
             </tr>
           </TableHeader>
           <TableBody>
@@ -79,7 +79,7 @@ const UsersTable = ({ resultsPerPage, filter }) => {
           <Pagination
             totalResults={totalResults}
             resultsPerPage={resultsPerPage}
-            label="Table navigation"
+            label="Navegación de tabla"
             onChange={onPageChange}
           />
         </TableFooter>

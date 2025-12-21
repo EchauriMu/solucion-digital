@@ -67,7 +67,11 @@ const OrdersTable = ({ resultsPerPage, filter }) => {
           <TableHeader>
             <tr>
               <TableCell>Cliente</TableCell>
+<<<<<<< HEAD
               <TableCell>ID de Orden</TableCell>
+=======
+              <TableCell>ID de Pedido</TableCell>
+>>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
               <TableCell>Monto</TableCell>
               <TableCell>Estado</TableCell>
               <TableCell>Fecha</TableCell>
@@ -106,7 +110,7 @@ const OrdersTable = ({ resultsPerPage, filter }) => {
                         : "neutral"
                     }
                   >
-                    {user.status}
+                    {user.status === "Un-paid" ? "Sin Pagar" : user.status === "Paid" ? "Pagado" : user.status === "Completed" ? "Completado" : user.status}
                   </Badge>
                 </TableCell>
                 <TableCell>

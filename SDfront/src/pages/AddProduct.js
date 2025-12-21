@@ -31,7 +31,7 @@ const AddProduct = () => {
         <div className="flex items-center text-purple-600">
           <Icon className="w-5 h-5" aria-hidden="true" icon={HomeIcon} />
           <NavLink exact to="/app/dashboard" className="mx-2">
-            Dashboard
+            Panel de Control
           </NavLink>
         </div>
         {">"}
@@ -49,20 +49,35 @@ const AddProduct = () => {
 
             <FormTitle>Nombre del Producto</FormTitle>
             <Label>
+<<<<<<< HEAD
               <Input className="mb-4" placeholder="Escribe el nombre del producto aquí" />
+=======
+              <Input className="mb-4" placeholder="Ingrese el nombre del producto" />
+>>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
             </Label>
 
             <FormTitle>Precio del Producto</FormTitle>
             <Label>
+<<<<<<< HEAD
               <Input className="mb-4" placeholder="Ingresa el precio del producto aquí" />
             </Label>
 
             <FormTitle>Descripción Corta</FormTitle>
+=======
+              <Input className="mb-4" placeholder="Ingrese el precio del producto" />
+            </Label>
+
+            <FormTitle>Descripción corta</FormTitle>
+>>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
             <Label>
               <Textarea
                 className="mb-4"
                 rows="3"
+<<<<<<< HEAD
                 placeholder="Ingresa la descripción corta del producto aquí"
+=======
+                placeholder="Ingrese una descripción corta del producto"
+>>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
               />
             </Label>
 
@@ -70,16 +85,28 @@ const AddProduct = () => {
             <Label>
               <Input
                 className="mb-4"
+<<<<<<< HEAD
                 placeholder="Ingresa la cantidad de stock del producto"
               />
             </Label>
 
             <FormTitle>Descripción Completa</FormTitle>
+=======
+                placeholder="Ingrese la cantidad en stock"
+              />
+            </Label>
+
+            <FormTitle>Descripción completa</FormTitle>
+>>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
             <Label>
               <Textarea
                 className="mb-4"
                 rows="5"
+<<<<<<< HEAD
                 placeholder="Ingresa la descripción completa del producto aquí"
+=======
+                placeholder="Ingrese la descripción completa del producto"
+>>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
               />
             </Label>
 
@@ -102,7 +129,11 @@ const AddProduct = () => {
               </Button>
             </div>
             <Label className="mt-4">
+<<<<<<< HEAD
               <FormTitle>Seleccionar Categoría de Producto</FormTitle>
+=======
+              <FormTitle>Seleccionar Categoría del Producto</FormTitle>
+>>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
               <Select className="mt-1">
                 <option>Electrónica</option>
                 <option>Moda</option>

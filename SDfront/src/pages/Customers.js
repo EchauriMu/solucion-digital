@@ -17,7 +17,11 @@ const Customers = () => {
       <PageTitle>Administrar Clientes</PageTitle>
 
       <div className="grid gap-6 mb-8 md:grid-cols-2">
+<<<<<<< HEAD
         <ChartCard title="Detalles de Usuario">
+=======
+        <ChartCard title="Detalles de Usuarios">
+>>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
           <Line {...lineOptions} />
           <ChartLegend legends={lineLegends} />
         </ChartCard>

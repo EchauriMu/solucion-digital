@@ -113,7 +113,11 @@ function Header() {
                 <span>Ventas</span>
                 <Badge type="danger">2</Badge>
               </DropdownItem>
+<<<<<<< HEAD
               <DropdownItem onClick={() => alert("Alerts!")}>
+=======
+              <DropdownItem onClick={() => alert("Alertas!")}>
+>>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
                 <span>Alertas</span>
               </DropdownItem>
             </Dropdown>
@@ -147,9 +151,15 @@ function Header() {
               </DropdownItem>
               <DropdownItem tag={Link} to="/app/settings">
                 <OutlineCogIcon className="w-4 h-4 mr-3" aria-hidden="true" />
+<<<<<<< HEAD
                 <span>Ajustes</span>
               </DropdownItem>
               <DropdownItem onClick={logout}>
+=======
+                <span>Configuración</span>
+              </DropdownItem>
+              <DropdownItem onClick={() => alert("Cerrar sesión!")}>
+>>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
                 <OutlineLogoutIcon
                   className="w-4 h-4 mr-3"
                   aria-hidden="true"

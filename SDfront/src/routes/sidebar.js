@@ -9,7 +9,11 @@ const routes = [
   {
     path: "/app/dashboard", // the url
     icon: "HomeIcon", // the component being exported from icons/index.js
+<<<<<<< HEAD
     name: "Tablero", // name that appear in Sidebar
+=======
+    name: "Panel de Control", // name that appear in Sidebar
+>>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
   },
   {
     path: "/app/orders",
@@ -27,6 +31,7 @@ const routes = [
       {
         path: "/app/add-product",
         name: "Agregar Producto",
+<<<<<<< HEAD
       },
       {
         path: "/app/categories",
@@ -35,10 +40,30 @@ const routes = [
       {
         path: "/app/add-category",
         name: "Agregar Categoría",
+=======
+>>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
       },
     ],
   },
   {
+<<<<<<< HEAD
+=======
+    path: "/app/customers",
+    icon: "GroupIcon",
+    name: "Clientes",
+  },
+  {
+    path: "/app/chats",
+    icon: "ChatIcon",
+    name: "Chats",
+  },
+  {
+    path: "/app/manage-profile",
+    icon: "UserIcon",
+    name: "Perfil",
+  },
+  {
+>>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
     path: "/app/settings",
     icon: "OutlineCogIcon",
     name: "Configuración",

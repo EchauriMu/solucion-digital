@@ -19,13 +19,21 @@ import OrdersTable from "../components/OrdersTable";
 function Dashboard() {
   return (
     <>
+<<<<<<< HEAD
       <PageTitle>Tablero</PageTitle>
+=======
+      <PageTitle>Panel de Control</PageTitle>
+>>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
 
       {/* <CTA /> */}
 
       {/* <!-- Cards --> */}
       <div className="grid gap-6 mb-8 md:grid-cols-2 xl:grid-cols-4">
+<<<<<<< HEAD
         <InfoCard title="Clientes Totales" value="765">
+=======
+        <InfoCard title="Total de clientes" value="765">
+>>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
           <RoundIcon
             icon={PeopleIcon}
             iconColorClass="text-orange-500 dark:text-orange-100"
@@ -34,7 +42,11 @@ function Dashboard() {
           />
         </InfoCard>
 
+<<<<<<< HEAD
         <InfoCard title="Ingresos Totales" value="$ 6,760.89">
+=======
+        <InfoCard title="Ingresos totales" value="$ 6,760.89">
+>>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
           <RoundIcon
             icon={MoneyIcon}
             iconColorClass="text-green-500 dark:text-green-100"
@@ -52,7 +64,11 @@ function Dashboard() {
           />
         </InfoCard>
 
+<<<<<<< HEAD
         <InfoCard title="Chats no Leídos" value="15">
+=======
+        <InfoCard title="Chats sin leer" value="15">
+>>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
           <RoundIcon
             icon={ChatIcon}
             iconColorClass="text-teal-500 dark:text-teal-100"
@@ -63,7 +79,11 @@ function Dashboard() {
       </div>
 
       <div className="grid gap-6 mb-8 md:grid-cols-2">
+<<<<<<< HEAD
         <ChartCard title="Análisis de Usuario">
+=======
+        <ChartCard title="Análisis de Usuarios">
+>>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
           <Line {...lineOptions} />
           <ChartLegend legends={lineLegends} />
         </ChartCard>

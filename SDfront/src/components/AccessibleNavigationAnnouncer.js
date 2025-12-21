@@ -9,7 +9,7 @@ function AccessibleNavigationAnnouncer() {
     // ignore the /
     if (location.pathname.slice(1)) {
       // make sure navigation has occurred and screen reader is ready
-      setTimeout(() => setMessage(`Navigated to ${location.pathname.slice(1)} page.`), 500)
+      setTimeout(() => setMessage(`Navegaste a la página ${location.pathname.slice(1)}.`), 500)
     } else {
       setMessage('')
     }

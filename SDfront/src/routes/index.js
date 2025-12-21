@@ -6,6 +6,8 @@ const Orders = lazy(() => import("../pages/Orders"));
 const ProductsAll = lazy(() => import("../pages/ProductsAll"));
 const SingleProduct = lazy(() => import("../pages/SingleProduct"));
 const AddProduct = lazy(() => import("../pages/AddProduct"));
+const Categories = lazy(() => import("../pages/Categories"));
+const AddCategory = lazy(() => import("../pages/AddCategory"));
 const Customers = lazy(() => import("../pages/Customers"));
 const Chats = lazy(() => import("../pages/Chats"));
 const Profile = lazy(() => import("../pages/Profile"));
@@ -39,6 +41,14 @@ const routes = [
   {
     path: "/add-product",
     component: AddProduct,
+  },
+  {
+    path: "/categories",
+    component: Categories,
+  },
+  {
+    path: "/add-category",
+    component: AddCategory,
   },
   {
     path: "/product/:id",

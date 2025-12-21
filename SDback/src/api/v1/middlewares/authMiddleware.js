@@ -18,6 +18,7 @@ export const authenticateToken = (req, res, next) => {
     }
 
     req.userTk = user;  // Agregar el usuario al objeto de la solicitud
-   next();  // Continuar con la solicitud
+    console.log(`User '${user.nombre}' accessed ${req.method} ${req.originalUrl}`);
+    next();  // Continuar con la solicitud
   });
 };

@@ -1,152 +1,108 @@
-import React, { useState } from "react";
-import { NavLink, useParams } from "react-router-dom";
-import Icon from "../components/Icon";
-import PageTitle from "../components/Typography/PageTitle";
-import { HomeIcon } from "../icons";
-import response from "../utils/demo/productData";
-import { Card, CardBody, Badge, Button, Avatar } from "@windmill/react-ui";
-import { genRating } from "../utils/genarateRating";
+import React, { useState, useEffect } from 'react';
+import { NavLink, useParams } from 'react-router-dom';
+import Icon from '../components/Icon';
+import PageTitle from '../components/Typography/PageTitle';
+import ThemedSuspense from '../components/ThemedSuspense';
+import { HomeIcon } from '../icons';
+import { getProductById } from '../api/products';
+import { Card, CardBody, Badge } from '@windmill/react-ui';
 
 const SingleProduct = () => {
   const { id } = useParams();
+  const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  // change view component
-  const [tabView, setTabView] = useState("reviews");
-  const handleTabView = (viewName) => setTabView(viewName);
+  useEffect(() => {
+    const fetchProduct = async () => {
+      try {
+        setLoading(true);
+        const data = await getProductById(id);
+        setProduct(data);
+      } catch (error) {
+        console.error('Failed to fetch product', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchProduct();
+  }, [id]);
 
-  //   get product
-  let product = response.filter((product) => product.id == id)[0];
+  if (loading) {
+    return <ThemedSuspense />;
+  }
+
+  if (!product) {
+    return <PageTitle>Producto no encontrado.</PageTitle>;
+  }
 
   return (
     <div>
-      <PageTitle>Product Details</PageTitle>
+      <PageTitle>Detalles del Producto</PageTitle>
 
-      {/* Breadcum */}
-      <div className="flex text-gray-800 dark:text-gray-300">
-        <div className="flex items-center text-purple-600">
+      {/* Breadcrumbs */}
+      <div className="flex text-gray-800 dark:text-gray-400">
+        <div className="flex items-center text-purple-600 dark:text-purple-400">
           <Icon className="w-5 h-5" aria-hidden="true" icon={HomeIcon} />
           <NavLink exact to="/app/dashboard" className="mx-2">
-            Dashboard
+            Tablero
           </NavLink>
         </div>
-        {">"}
-        <NavLink exact to="/app/all-products" className="mx-2 text-purple-600">
-          All Products
+        {'>'}
+        <NavLink exact to="/app/all-products" className="mx-2 text-purple-600 dark:text-purple-400">
+          Todos los Productos
         </NavLink>
-        {">"}
-        <p className="mx-2">{product.name}</p>
+        {'>'}
+        <p className="mx-2 text-gray-500">{product.title}</p>
       </div>
 
-      {/* Product overview  */}
-      <Card className="my-8 shadow-md">
+      {/* Product Details */}
+      <Card className="my-8 shadow-md dark:bg-gray-800">
         <CardBody>
-          <div className="grid grid-col items-center md:grid-cols-2 lg:grid-cols-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* Image Column */}
             <div>
-              <img src={product?.photo} alt="" className="w-full rounded-lg" />
+              <img
+                src={product.image_url}
+                alt={product.title}
+                className="w-full h-auto object-cover rounded-lg border border-gray-200 dark:border-gray-700"
+              />
             </div>
 
-            <div className="mx-8 pt-5 md:pt-0">
-              <h1 className="text-3xl mb-4 font-semibold text-gray-700 dark:text-gray-200">
-                {product?.name}
+            {/* Details Column */}
+            <div className="flex flex-col justify-start">
+              <h1 className="text-4xl mb-2 font-bold text-gray-800 dark:text-gray-100">
+                {product.title}
               </h1>
+              
+              <p className="text-md text-gray-500 dark:text-gray-500 mb-4">
+                SKU: {product.sku}
+              </p>
 
-              <Badge
-                type={product?.qty > 0 ? "success" : "danger"}
-                className="mb-2"
-              >
-                <p className="break-normal">
-                  {product?.qty > 0 ? `In Stock` : "Out of Stock"}
+              <div className="flex items-center mb-4">
+                <Badge type={product.stock > 0 ? 'success' : 'danger'}>
+                  {product.stock > 0 ? `En Stock (${product.stock})` : 'Agotado'}
+                </Badge>
+              </div>
+
+              <div className="mb-3 text-sm">
+                <span className="text-gray-500 dark:text-gray-400">Marca: </span>
+                <span className="font-semibold text-gray-700 dark:text-gray-200">{product.brand}</span>
+              </div>
+              <div className="mb-5 text-sm">
+                 <span className="text-gray-500 dark:text-gray-400">Categoría: </span>
+                 <span className="font-semibold text-gray-700 dark:text-gray-200">{product.category}</span>
+              </div>
+
+              <p className="mb-6 text-gray-700 dark:text-gray-400 leading-relaxed">
+                {product.description}
+              </p>
+
+              <div className="mt-auto pt-4 border-t border-gray-200 dark:border-gray-700">
+                <p className="text-purple-600 dark:text-purple-400 text-3xl font-bold">
+                  ${product.price} <span className="text-lg">{product.currency}</span>
                 </p>
-              </Badge>
-
-              <p className="mb-2 text-sm text-gray-800 dark:text-gray-300">
-                {product?.shortDescription}
-              </p>
-              <p className="mb-3 text-sm text-gray-800 dark:text-gray-300">
-                {product?.featureDescription}
-              </p>
-
-              <p className="text-sm text-gray-900 dark:text-gray-400">
-                Product Rating
-              </p>
-              <div>{genRating(product.rating, product.reviews.length, 6)}</div>
-
-              <h4 className="mt-4 text-purple-600 text-2xl font-semibold">
-                {product?.price}
-              </h4>
-              <p className="text-sm text-gray-900 dark:text-gray-400">
-                Product Quantity : {product?.qty}
-              </p>
+              </div>
             </div>
-          </div>
-        </CardBody>
-      </Card>
-
-      {/* Product Reviews and Description */}
-      <Card className="my-8 shadow-md">
-        <CardBody>
-          {/* Navigation Area */}
-          <div className="flex items-center">
-            <Button
-              className="mx-5"
-              layout="link"
-              onClick={() => handleTabView("reviews")}
-            >{`Reviews (${product.reviews.length})`}</Button>
-            <Button layout="link" onClick={() => handleTabView("description")}>
-              Description
-            </Button>
-            <Button layout="link" onClick={() => handleTabView("faq")}>
-              FAQ
-            </Button>
-          </div>
-
-          {/* Divider */}
-          <hr className="mx-3 my-2 customeDivider" />
-
-          {/* Component area */}
-          <div className="mx-3 mt-4">
-            {tabView === "reviews" ? (
-              <>
-                <p className="text-5xl text-gray-700 dark:text-gray-200">
-                  {product.rating.toFixed(1)}
-                </p>
-                {genRating(product.rating, product.reviews.length, 6)}
-
-                <div className="mt-4">
-                  {product.reviews.map((review, i) => (
-                    <div className="flex py-3" key={i}>
-                      <Avatar
-                        className="hidden mr-3 md:block"
-                        size="large"
-                        src={review.avatar_url}
-                        alt="User image"
-                      />
-                      <div>
-                        <p className="font-medium text-lg text-gray-800 dark:text-gray-300">
-                          {review.username}
-                        </p>
-                        {genRating(review.rate, null, 4)}
-                        <p className="text-sm mt-2 text-gray-600 dark:text-gray-400">
-                          {review.review}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </>
-            ) : tabView === "description" ? (
-              <>
-                <div className="px-3">
-                  <p className="text-sm text-gray-800 dark:text-gray-300">
-                    {product.londDescription}
-                  </p>
-                </div>
-              </>
-            ) : tabView === "faq" ? (
-              <>faq</>
-            ) : (
-              <></>
-            )}
           </div>
         </CardBody>
       </Card>

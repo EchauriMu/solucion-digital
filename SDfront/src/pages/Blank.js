@@ -5,7 +5,7 @@ import PageTitle from '../components/Typography/PageTitle'
 function Blank() {
   return (
     <>
-      <PageTitle>Blank</PageTitle>
+      <PageTitle>Vacío</PageTitle>
     </>
   )
 }

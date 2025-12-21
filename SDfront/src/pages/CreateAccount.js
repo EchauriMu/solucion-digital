@@ -28,30 +28,30 @@ function Login() {
           <main className="flex items-center justify-center p-6 sm:p-12 md:w-1/2">
             <div className="w-full">
               <h1 className="mb-4 text-xl font-semibold text-gray-700 dark:text-gray-200">
-                Create account
+                Crear cuenta
               </h1>
               <Label>
-                <span>Email</span>
+                <span>Correo electrónico</span>
                 <Input className="mt-1" type="email" placeholder="john@doe.com" />
               </Label>
               <Label className="mt-4">
-                <span>Password</span>
+                <span>Contraseña</span>
                 <Input className="mt-1" placeholder="***************" type="password" />
               </Label>
               <Label className="mt-4">
-                <span>Confirm password</span>
+                <span>Confirmar contraseña</span>
                 <Input className="mt-1" placeholder="***************" type="password" />
               </Label>
 
               <Label className="mt-6" check>
                 <Input type="checkbox" />
                 <span className="ml-2">
-                  I agree to the <span className="underline">privacy policy</span>
+                  Acepto la <span className="underline">política de privacidad</span>
                 </span>
               </Label>
 
               <Button tag={Link} to="/login" block className="mt-4">
-                Create account
+                Crear cuenta
               </Button>
 
               <hr className="my-8" />
@@ -70,7 +70,7 @@ function Login() {
                   className="text-sm font-medium text-purple-600 dark:text-purple-400 hover:underline"
                   to="/login"
                 >
-                  Already have an account? Login
+                  ¿Ya tienes una cuenta? Inicia sesión
                 </Link>
               </p>
             </div>

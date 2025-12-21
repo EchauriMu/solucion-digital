@@ -7,6 +7,7 @@ import Header from '../components/Header'
 import Main from '../containers/Main'
 import ThemedSuspense from '../components/ThemedSuspense'
 import { SidebarContext } from '../context/SidebarContext'
+import { ProductProvider } from '../context/ProductContext'
 
 const Page404 = lazy(() => import('../pages/404'))
 
@@ -16,7 +17,7 @@ function Layout() {
 
   useEffect(() => {
     closeSidebar()
-  }, [location])
+  }, [location, closeSidebar])
 
   return (
     <div
@@ -26,24 +27,26 @@ function Layout() {
 
       <div className="flex flex-col flex-1 w-full">
         <Header />
-        <Main>
-          <Suspense fallback={<ThemedSuspense />}>
-            <Switch>
-              {routes.map((route, i) => {
-                return route.component ? (
-                  <Route
-                    key={i}
-                    exact={true}
-                    path={`/app${route.path}`}
-                    render={(props) => <route.component {...props} />}
-                  />
-                ) : null
-              })}
-              <Redirect exact from="/app" to="/app/dashboard" />
-              <Route component={Page404} />
-            </Switch>
-          </Suspense>
-        </Main>
+        <ProductProvider>
+          <Main>
+            <Suspense fallback={<ThemedSuspense />}>
+              <Switch>
+                {routes.map((route, i) => {
+                  return route.component ? (
+                    <Route
+                      key={i}
+                      exact={true}
+                      path={`/app${route.path}`}
+                      render={(props) => <route.component {...props} />}
+                    />
+                  ) : null
+                })}
+                <Redirect exact from="/app" to="/app/dashboard" />
+                <Route component={Page404} />
+              </Switch>
+            </Suspense>
+          </Main>
+        </ProductProvider>
       </div>
     </div>
   )

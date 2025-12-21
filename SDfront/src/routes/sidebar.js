@@ -9,51 +9,44 @@ const routes = [
   {
     path: "/app/dashboard", // the url
     icon: "HomeIcon", // the component being exported from icons/index.js
-    name: "Dashboard", // name that appear in Sidebar
+    name: "Tablero", // name that appear in Sidebar
   },
   {
     path: "/app/orders",
     icon: "CartIcon",
-    name: "Orders",
+    name: "Pedidos",
   },
   {
     icon: "TruckIcon",
-    name: "Products",
+    name: "Productos",
     routes: [
       {
         path: "/app/all-products",
-        name: "All Products",
+        name: "Todos los Productos",
       },
       {
         path: "/app/add-product",
-        name: "Add Product",
+        name: "Agregar Producto",
+      },
+      {
+        path: "/app/categories",
+        name: "Categorías",
+      },
+      {
+        path: "/app/add-category",
+        name: "Agregar Categoría",
       },
     ],
   },
   {
-    path: "/app/customers",
-    icon: "GroupIcon",
-    name: "Customers",
-  },
-  {
-    path: "/app/chats",
-    icon: "ChatIcon",
-    name: "Chats",
-  },
-  {
-    path: "/app/manage-profile",
-    icon: "UserIcon",
-    name: "Profile",
-  },
-  {
     path: "/app/settings",
     icon: "OutlineCogIcon",
-    name: "Settings",
+    name: "Configuración",
   },
   {
     path: "/app/logout",
     icon: "OutlineLogoutIcon",
-    name: "Logout",
+    name: "Cerrar Sesión",
   },
 ];
 

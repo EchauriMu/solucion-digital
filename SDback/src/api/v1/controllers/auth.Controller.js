@@ -1,14 +1,17 @@
 // src/api/v1/controllers/authController.js
 import { loginService, registerService } from '../services/auth.Service';
+import { loginSchema, registerSchema } from '../validations/auth.validation';
+
 // Lógica para el login de usuario
 export const login = async (req, res) => {
   try {
-    const { nombre, contraseña } = req.body;
-
-    if (!nombre || !contraseña) {
-      return res.status(400).json({ message: "nombre y contraseña son requeridos" });
+    // 1. Validar entrada
+    const { error } = loginSchema.validate(req.body);
+    if (error) {
+      return res.status(400).json({ message: error.details[0].message });
     }
 
+    const { nombre, contraseña } = req.body;
     const result = await loginService(nombre, contraseña);
 
     // Verifica si hubo un error en loginService
@@ -16,14 +19,19 @@ export const login = async (req, res) => {
       return res.status(result.status || 401).json({ message: result.error });
     }
 
-  // Configuramos la cookie de autenticación con opciones de seguridad para producción
-res.cookie("authToken", result.token, {
-  httpOnly: true, // No accesible desde JavaScript (protege contra XSS)
-  secure: true, // Requiere HTTPS en producción
-  sameSite: "None", // Permite compartir cookies entre diferentes dominios
-  maxAge: 3600000, // Expira en 1 hora (3600000 ms)
+    // Configuramos la cookie de autenticación con opciones de seguridad
 
-});
+    res.cookie("authToken", result.token, {
+
+      httpOnly: true, // No accesible desde JavaScript (protege contra XSS)
+
+      secure: process.env.NODE_ENV === 'production', // Requiere HTTPS en producción
+
+      sameSite: process.env.NODE_ENV === 'production' ? 'None' : 'Lax', // Permite compartir cookies entre diferentes dominios en prod, 'Lax' para dev
+
+      maxAge: 3600000, // Expira en 1 hora (3600000 ms)
+
+    });
 
   return res.json({ message: "Inicio de sesión exitoso", token: result.token, user: result.user });
   } catch (error) {
@@ -36,6 +44,12 @@ res.cookie("authToken", result.token, {
 // Lógica para el registro de usuario
 export const register = async (req, res) => {
   try {
+    // 1. Validar entrada
+    const { error } = registerSchema.validate(req.body);
+    if (error) {
+      return res.status(400).json({ message: error.details[0].message });
+    }
+
     const { nombre, contraseña } = req.body;
 
     // Llamamos al servicio de registro

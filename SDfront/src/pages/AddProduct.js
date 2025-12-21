@@ -24,7 +24,7 @@ const FormTitle = ({ children }) => {
 const AddProduct = () => {
   return (
     <div>
-      <PageTitle>Add New Product</PageTitle>
+      <PageTitle>Agregar Nuevo Producto</PageTitle>
 
       {/* Breadcum */}
       <div className="flex text-gray-800 dark:text-gray-300">
@@ -35,57 +35,57 @@ const AddProduct = () => {
           </NavLink>
         </div>
         {">"}
-        <p className="mx-2">Add new Product</p>
+        <p className="mx-2">Agregar nuevo Producto</p>
       </div>
 
       <div className="w-full mt-8 grid gap-4 grid-col md:grid-cols-3 ">
         <Card className="row-span-2 md:col-span-2">
           <CardBody>
-            <FormTitle>Product Image</FormTitle>
+            <FormTitle>Imagen del Producto</FormTitle>
             <input
               type="file"
               className="mb-4 text-gray-800 dark:text-gray-300"
             />
 
-            <FormTitle>Product Name</FormTitle>
+            <FormTitle>Nombre del Producto</FormTitle>
             <Label>
-              <Input className="mb-4" placeholder="Type product name here" />
+              <Input className="mb-4" placeholder="Escribe el nombre del producto aquí" />
             </Label>
 
-            <FormTitle>Product Price</FormTitle>
+            <FormTitle>Precio del Producto</FormTitle>
             <Label>
-              <Input className="mb-4" placeholder="Enter product price here" />
+              <Input className="mb-4" placeholder="Ingresa el precio del producto aquí" />
             </Label>
 
-            <FormTitle>Short description</FormTitle>
+            <FormTitle>Descripción Corta</FormTitle>
             <Label>
               <Textarea
                 className="mb-4"
                 rows="3"
-                placeholder="Enter product short description here"
+                placeholder="Ingresa la descripción corta del producto aquí"
               />
             </Label>
 
-            <FormTitle>Stock Qunatity</FormTitle>
+            <FormTitle>Cantidad en Stock</FormTitle>
             <Label>
               <Input
                 className="mb-4"
-                placeholder="Enter product stock quantity"
+                placeholder="Ingresa la cantidad de stock del producto"
               />
             </Label>
 
-            <FormTitle>Full description</FormTitle>
+            <FormTitle>Descripción Completa</FormTitle>
             <Label>
               <Textarea
                 className="mb-4"
                 rows="5"
-                placeholder="Enter product full description here"
+                placeholder="Ingresa la descripción completa del producto aquí"
               />
             </Label>
 
             <div className="w-full">
               <Button size="large" iconLeft={AddIcon}>
-                Add Product
+                Agregar Producto
               </Button>
             </div>
           </CardBody>
@@ -95,19 +95,19 @@ const AddProduct = () => {
           <CardBody>
             <div className="flex mb-8">
               <Button layout="primary" className="mr-3" iconLeft={PublishIcon}>
-                Publish
+                Publicar
               </Button>
               <Button layout="link" iconLeft={StoreIcon}>
-                Save as Draft
+                Guardar como Borrador
               </Button>
             </div>
             <Label className="mt-4">
-              <FormTitle>Select Product Category</FormTitle>
+              <FormTitle>Seleccionar Categoría de Producto</FormTitle>
               <Select className="mt-1">
-                <option>Electronic</option>
-                <option>Fashion</option>
-                <option>Cosmatics</option>
-                <option>Food and Meal</option>
+                <option>Electrónica</option>
+                <option>Moda</option>
+                <option>Cosméticos</option>
+                <option>Alimentos y Comidas</option>
               </Select>
             </Label>
           </CardBody>

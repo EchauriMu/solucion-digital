@@ -2,6 +2,7 @@
 import express from 'express';
 import morgan from 'morgan';
 import cors from 'cors';
+import helmet from 'helmet';
 
 import { mongoose } from './config/database.config';
 
@@ -15,12 +16,13 @@ const app = express();
 app.set('port', config.PORT);
 
 app.use(cookieParser()); 
+app.use(helmet());
 
 app.set('trust proxy', 1); 
 
 //el mugre cors >:v
 const corsOptions = {
-  origin: ['http://localhost:5173', 'https://notifinance-es.netlify.app', 'http://localhost:5175'],
+  origin: ['http://localhost:3000','http://localhost:5175'],
   credentials: true,
 };
 // Aplicamos el middleware de CORS con las opciones configuradas

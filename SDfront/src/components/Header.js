@@ -1,4 +1,5 @@
 import React, { useContext, useState } from "react";
+import { AuthContext } from "../context/AuthContext";
 import { SidebarContext } from "../context/SidebarContext";
 import {
   SearchIcon,
@@ -19,11 +20,11 @@ import {
   WindmillContext,
 } from "@windmill/react-ui";
 import { Link } from "react-router-dom";
-import response from "../utils/demo/profileData";
 
 function Header() {
   const { mode, toggleMode } = useContext(WindmillContext);
   const { toggleSidebar } = useContext(SidebarContext);
+  const { logout, user } = useContext(AuthContext);
 
   const [isNotificationsMenuOpen, setIsNotificationsMenuOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
@@ -55,7 +56,7 @@ function Header() {
             </div>
             <Input
               className="pl-8 text-gray-700"
-              placeholder="Search for projects"
+              placeholder="Buscar proyectos"
               aria-label="Search"
             />
           </div>
@@ -101,7 +102,7 @@ function Header() {
                 href="/app/chats"
                 className="justify-between"
               >
-                <span>Messages</span>
+                <span>Mensajes</span>
                 <Badge type="danger">13</Badge>
               </DropdownItem>
               <DropdownItem
@@ -109,11 +110,11 @@ function Header() {
                 href="/app/orders"
                 className="justify-between"
               >
-                <span>Sales</span>
+                <span>Ventas</span>
                 <Badge type="danger">2</Badge>
               </DropdownItem>
               <DropdownItem onClick={() => alert("Alerts!")}>
-                <span>Alerts</span>
+                <span>Alertas</span>
               </DropdownItem>
             </Dropdown>
           </li>
@@ -127,7 +128,7 @@ function Header() {
             >
               <Avatar
                 className="align-middle"
-                src={response.avatar}
+                src={user && user.avatar ? user.avatar : 'https://images.unsplash.com/photo-1502378735452-bc7d86632805?ixlib=rb-0.3.5&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=200&fit=max&s=aa3a807e1bbdfd4364d1f449eaa96d82'}
                 alt=""
                 aria-hidden="true"
               />
@@ -137,23 +138,23 @@ function Header() {
               isOpen={isProfileMenuOpen}
               onClose={() => setIsProfileMenuOpen(false)}
             >
-              <DropdownItem tag="a" href="/app/manage-profile">
+              <DropdownItem tag={Link} to="/app/profile">
                 <OutlinePersonIcon
                   className="w-4 h-4 mr-3"
                   aria-hidden="true"
                 />
-                <span>Profile</span>
+                <span>Perfil</span>
               </DropdownItem>
-              <DropdownItem tag="a" href="/app/settings">
+              <DropdownItem tag={Link} to="/app/settings">
                 <OutlineCogIcon className="w-4 h-4 mr-3" aria-hidden="true" />
-                <span>Settings</span>
+                <span>Ajustes</span>
               </DropdownItem>
-              <DropdownItem onClick={() => alert("Log out!")}>
+              <DropdownItem onClick={logout}>
                 <OutlineLogoutIcon
                   className="w-4 h-4 mr-3"
                   aria-hidden="true"
                 />
-                <span>Log out</span>
+                <span>Cerrar sesión</span>
               </DropdownItem>
             </Dropdown>
           </li>

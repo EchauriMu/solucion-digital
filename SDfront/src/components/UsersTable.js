@@ -8,7 +8,6 @@ import {
   TableRow,
   TableFooter,
   Avatar,
-  Badge,
   Pagination,
 } from "@windmill/react-ui";
 import response from "../utils/demo/usersData";
@@ -38,10 +37,10 @@ const UsersTable = ({ resultsPerPage, filter }) => {
         <Table>
           <TableHeader>
             <tr>
-              <TableCell>First Name</TableCell>
-              <TableCell>Last Name</TableCell>
+              <TableCell>Nombre</TableCell>
+              <TableCell>Apellido</TableCell>
               <TableCell>Email</TableCell>
-              <TableCell>Joined on</TableCell>
+              <TableCell>Se unió en</TableCell>
             </tr>
           </TableHeader>
           <TableBody>
@@ -79,7 +78,7 @@ const UsersTable = ({ resultsPerPage, filter }) => {
           <Pagination
             totalResults={totalResults}
             resultsPerPage={resultsPerPage}
-            label="Table navigation"
+            label="Navegación de tabla"
             onChange={onPageChange}
           />
         </TableFooter>

@@ -32,21 +32,21 @@ const OrdersTable = ({ resultsPerPage, filter }) => {
     if (filter === "paid") {
       setData(
         response
-          .filter((order) => order.status === "Paid")
+          .filter((order) => order.status === "Pagado")
           .slice((page - 1) * resultsPerPage, page * resultsPerPage)
       );
     }
     if (filter === "un-paid") {
       setData(
         response
-          .filter((order) => order.status === "Un-paid")
+          .filter((order) => order.status === "No Pagado")
           .slice((page - 1) * resultsPerPage, page * resultsPerPage)
       );
     }
     if (filter === "completed") {
       setData(
         response
-          .filter((order) => order.status === "Completed")
+          .filter((order) => order.status === "Completado")
           .slice((page - 1) * resultsPerPage, page * resultsPerPage)
       );
     }
@@ -66,11 +66,11 @@ const OrdersTable = ({ resultsPerPage, filter }) => {
         <Table>
           <TableHeader>
             <tr>
-              <TableCell>Client</TableCell>
-              <TableCell>Order ID</TableCell>
-              <TableCell>Amount</TableCell>
-              <TableCell>Status</TableCell>
-              <TableCell>Date</TableCell>
+              <TableCell>Cliente</TableCell>
+              <TableCell>ID de Orden</TableCell>
+              <TableCell>Monto</TableCell>
+              <TableCell>Estado</TableCell>
+              <TableCell>Fecha</TableCell>
             </tr>
           </TableHeader>
           <TableBody>
@@ -97,11 +97,11 @@ const OrdersTable = ({ resultsPerPage, filter }) => {
                 <TableCell>
                   <Badge
                     type={
-                      user.status === "Un-paid"
+                      user.status === "No Pagado"
                         ? "danger"
-                        : user.status === "Paid"
+                        : user.status === "Pagado"
                         ? "success"
-                        : user.status === "Completed"
+                        : user.status === "Completado"
                         ? "warning"
                         : "neutral"
                     }
@@ -122,7 +122,7 @@ const OrdersTable = ({ resultsPerPage, filter }) => {
           <Pagination
             totalResults={totalResults}
             resultsPerPage={resultsPerPage}
-            label="Table navigation"
+            label="Navegación de tabla"
             onChange={onPageChange}
           />
         </TableFooter>

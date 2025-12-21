@@ -27,16 +27,16 @@ function ForgotPassword() {
           <main className="flex items-center justify-center p-6 sm:p-12 md:w-1/2">
             <div className="w-full">
               <h1 className="mb-4 text-xl font-semibold text-gray-700 dark:text-gray-200">
-                Forgot password
+                Olvidé mi contraseña
               </h1>
 
               <Label>
-                <span>Email</span>
+                <span>Correo electrónico</span>
                 <Input className="mt-1" placeholder="Jane Doe" />
               </Label>
 
               <Button tag={Link} to="/login" block className="mt-4">
-                Recover password
+                Recuperar contraseña
               </Button>
             </div>
           </main>

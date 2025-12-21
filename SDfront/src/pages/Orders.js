@@ -17,34 +17,34 @@ const Orders = () => {
 
   const handleFilter = (filter_name) => {
     // console.log(filter_name);
-    if (filter_name == "All") {
+    if (filter_name === "Todos") {
       setFilter("all");
     }
-    if (filter_name == "Un-Paid Orders") {
+    if (filter_name === "Pedidos no Pagados") {
       setFilter("un-paid");
     }
-    if (filter_name == "Paid Orders") {
+    if (filter_name === "Pedidos Pagados") {
       setFilter("paid");
     }
-    if (filter_name == "Completed") {
+    if (filter_name === "Completados") {
       setFilter("completed");
     }
   };
 
   return (
     <div>
-      <PageTitle>Orders</PageTitle>
+      <PageTitle>Pedidos</PageTitle>
 
       {/* Breadcum */}
       <div className="flex text-gray-800 dark:text-gray-300">
         <div className="flex items-center text-purple-600">
           <Icon className="w-5 h-5" aria-hidden="true" icon={HomeIcon} />
           <NavLink exact to="/app/dashboard" className="mx-2">
-            Dashboard
+            Tablero
           </NavLink>
         </div>
         {">"}
-        <p className="mx-2">Orders</p>
+        <p className="mx-2">Pedidos</p>
       </div>
 
       {/* Sort */}
@@ -52,7 +52,7 @@ const Orders = () => {
         <CardBody>
           <div className="flex items-center">
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              Filter Orders
+              Filtrar Pedidos
             </p>
 
             <Label className="mx-3">
@@ -60,10 +60,10 @@ const Orders = () => {
                 className="py-3"
                 onChange={(e) => handleFilter(e.target.value)}
               >
-                <option>All</option>
-                <option>Un-Paid Orders</option>
-                <option>Paid Orders</option>
-                <option>Completed</option>
+                <option>Todos</option>
+                <option>Pedidos no Pagados</option>
+                <option>Pedidos Pagados</option>
+                <option>Completados</option>
               </Select>
             </Label>
 
@@ -77,7 +77,7 @@ const Orders = () => {
                 />
                 <div className="absolute inset-y-0 right-0 flex items-center mr-3 pointer-events-none">
                   {/* <SearchIcon className="w-5 h-5" aria-hidden="true" /> */}
-                  Results on Table
+                  Resultados en la Tabla
                 </div>
               </div>
             </Label>

@@ -1,15 +1,18 @@
 import { Router } from 'express';
-import authRoutes from './authRoutes';  // Rutas de autenticación
-import config from '../../../config/config';  // Configuración para el URL base
+import authRoutes from './authRoutes.js';
+import productRoutes from './productRoutes.js';
+import categoryRoutes from './categoryRoutes.js'; // Import category routes
+import config from '../../../config/config.js';
 
 const routerAPI = (app) => {
   const router = Router();
-  const api = config.API_URL;  // Obtener la URL base desde la configuración
+  const api = config.API_URL;
 
-  // Aplicamos el prefijo base a todas las rutas
   app.use(api, router);
 
-  router.use('/auth', authRoutes);  // Ruta base es /api/v1/auth/login, /api/v1/auth/register
+  router.use('/auth', authRoutes);
+  router.use('/products', productRoutes);
+  router.use('/categories', categoryRoutes); // Use category routes
 
   return router;
 };

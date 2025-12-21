@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useCallback } from "react";
 
 // create context
 export const SidebarContext = React.createContext();
@@ -6,13 +6,13 @@ export const SidebarContext = React.createContext();
 export const SidebarProvider = ({ children }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-  function toggleSidebar() {
+  const toggleSidebar = useCallback(() => {
     setIsSidebarOpen(!isSidebarOpen);
-  }
+  }, [isSidebarOpen]);
 
-  function closeSidebar() {
+  const closeSidebar = useCallback(() => {
     setIsSidebarOpen(false);
-  }
+  }, []);
 
   const value = useMemo(
     () => ({
@@ -20,7 +20,7 @@ export const SidebarProvider = ({ children }) => {
       toggleSidebar,
       closeSidebar,
     }),
-    [isSidebarOpen]
+    [isSidebarOpen, toggleSidebar, closeSidebar]
   );
 
   return (

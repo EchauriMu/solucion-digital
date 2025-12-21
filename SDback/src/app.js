@@ -22,11 +22,7 @@ app.set('trust proxy', 1);
 
 //el mugre cors >:v
 const corsOptions = {
-<<<<<<< HEAD
-  origin: ['http://localhost:3000','http://localhost:5175'],
-=======
   origin: ['http://localhost:5173', 'https://notifinance-es.netlify.app', 'http://localhost:5175', 'http://localhost:3000'],
->>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
   credentials: true,
 };
 // Aplicamos el middleware de CORS con las opciones configuradas

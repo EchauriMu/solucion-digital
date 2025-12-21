@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 // src/api/v1/routes/productRoutes.js
 import { Router } from 'express';
 import { 
@@ -41,17 +40,3 @@ router.delete(
 
 
 export default router;
-=======
-const { Router } = require('express');
-const {
-  getAllProducts,
-  getProductById
-} = require('../controllers/product.Controller');
-
-const router = Router();
-
-router.get('/', getAllProducts);
-router.get('/:id', getProductById);
-
-module.exports = router;
->>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb

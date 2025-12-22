@@ -15,33 +15,8 @@ const Orders = () => {
   const [resultsPerPage, setResultPerPage] = useState(10);
   const [filter, setFilter] = useState("all");
 
-  const handleFilter = (filter_name) => {
-    // console.log(filter_name);
-<<<<<<< HEAD
-    if (filter_name === "Todos") {
-      setFilter("all");
-    }
-    if (filter_name === "Pedidos no Pagados") {
-      setFilter("un-paid");
-    }
-    if (filter_name === "Pedidos Pagados") {
-      setFilter("paid");
-    }
-    if (filter_name === "Completados") {
-=======
-    if (filter_name == "Todos") {
-      setFilter("all");
-    }
-    if (filter_name == "Pedidos Sin Pagar") {
-      setFilter("un-paid");
-    }
-    if (filter_name == "Pedidos Pagados") {
-      setFilter("paid");
-    }
-    if (filter_name == "Completado") {
->>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
-      setFilter("completed");
-    }
+  const handleFilterChange = (e) => {
+    setFilter(e.target.value);
   };
 
   return (
@@ -53,11 +28,7 @@ const Orders = () => {
         <div className="flex items-center text-purple-600">
           <Icon className="w-5 h-5" aria-hidden="true" icon={HomeIcon} />
           <NavLink exact to="/app/dashboard" className="mx-2">
-<<<<<<< HEAD
             Tablero
-=======
-            Panel de Control
->>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
           </NavLink>
         </div>
         {">"}
@@ -75,18 +46,13 @@ const Orders = () => {
             <Label className="mx-3">
               <Select
                 className="py-3"
-                onChange={(e) => handleFilter(e.target.value)}
+                onChange={handleFilterChange}
+                value={filter}
               >
-                <option>Todos</option>
-<<<<<<< HEAD
-                <option>Pedidos no Pagados</option>
-                <option>Pedidos Pagados</option>
-                <option>Completados</option>
-=======
-                <option>Pedidos Sin Pagar</option>
-                <option>Pedidos Pagados</option>
-                <option>Completado</option>
->>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
+                <option value="all">Todos</option>
+                <option value="Pending">Pendientes</option>
+                <option value="Paid">Pagados</option>
+                <option value="Delivered">Entregados</option>
               </Select>
             </Label>
 
@@ -98,17 +64,10 @@ const Orders = () => {
                   value={resultsPerPage}
                   onChange={(e) => setResultPerPage(e.target.value)}
                 />
-<<<<<<< HEAD
                 <div className="absolute inset-y-0 right-0 flex items-center mr-3 pointer-events-none">
                   {/* <SearchIcon className="w-5 h-5" aria-hidden="true" /> */}
                   Resultados en la Tabla
                 </div>
-=======
-                  <div className="absolute inset-y-0 right-0 flex items-center mr-3 pointer-events-none">
-                    {/* <SearchIcon className="w-5 h-5" aria-hidden="true" /> */}
-                    Resultados en Tabla
-                  </div>
->>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
               </div>
             </Label>
           </div>

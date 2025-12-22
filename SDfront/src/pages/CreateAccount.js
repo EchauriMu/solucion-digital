@@ -31,13 +31,8 @@ function Login() {
                 Crear cuenta
               </h1>
               <Label>
-<<<<<<< HEAD
                 <span>Correo electrónico</span>
                 <Input className="mt-1" type="email" placeholder="john@doe.com" />
-=======
-                <span>Correo Electrónico</span>
-                <Input className="mt-1" type="email" placeholder="correo@ejemplo.com" />
->>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
               </Label>
               <Label className="mt-4">
                 <span>Contraseña</span>

@@ -39,13 +39,8 @@ const UsersTable = ({ resultsPerPage, filter }) => {
             <tr>
               <TableCell>Nombre</TableCell>
               <TableCell>Apellido</TableCell>
-<<<<<<< HEAD
               <TableCell>Email</TableCell>
               <TableCell>Se unió en</TableCell>
-=======
-              <TableCell>Correo Electrónico</TableCell>
-              <TableCell>Se unió el</TableCell>
->>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
             </tr>
           </TableHeader>
           <TableBody>

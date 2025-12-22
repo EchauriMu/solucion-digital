@@ -14,11 +14,10 @@ export const createProduct = async (req, res) => {
         }
 
         // Cuando se usa form-data, los números llegan como strings.
-        // Es buena práctica parsearlos o asegurarse que el servicio lo haga.
         const productData = {
             ...req.body,
             price: req.body.price ? parseFloat(req.body.price) : undefined,
-            stock: req.body.stock ? parseInt(req.body.stock) : undefined
+            stock: req.body.stock === 'true'
         };
 
         const newProduct = await createProductService(productData, req.file.buffer);
@@ -37,7 +36,8 @@ export const updateProduct = async (req, res) => {
         const productData = {
             ...req.body,
             price: req.body.price ? parseFloat(req.body.price) : undefined,
-            stock: req.body.stock ? parseInt(req.body.stock) : undefined
+            stock: req.body.stock === 'true', // Asegurar que stock sea booleano
+            category: req.body.category && req.body.category !== '' ? req.body.category : undefined // Validar category
         };
 
         const updatedProduct = await updateProductService(id, productData, imageBuffer);
@@ -73,8 +73,8 @@ export const deleteProduct = async (req, res) => {
 
 export const getProducts = async (req, res) => {
   try {
-    const { page = 1, limit = 10, sortBy, sortOrder, search } = req.query;
-    const result = await getProductsService({ page, limit, sortBy, sortOrder, search });
+    const { page = 1, limit = 10, sortBy, sortOrder, search, category } = req.query;
+    const result = await getProductsService({ page, limit, sortBy, sortOrder, search, category });
 
     if (result.error) {
       return res.status(result.status || 500).json({ message: result.error });

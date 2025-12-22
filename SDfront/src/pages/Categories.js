@@ -27,7 +27,7 @@ function Categories() {
   const [error, setError] = useState(null);
   const [page, setPage] = useState(1);
   const [totalResults, setTotalResults] = useState(0);
-  const [resultsPerPage, setResultsPerPage] = useState(10);
+  const [resultsPerPage] = useState(10);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedCategoryToDelete, setSelectedCategoryToDelete] = useState(null);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);

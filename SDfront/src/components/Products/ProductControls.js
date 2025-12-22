@@ -10,6 +10,9 @@ const ProductControls = ({
   setResultsPerPage,
   view,
   handleChangeView,
+  categories,
+  selectedCategory,
+  handleCategoryChange,
 }) => {
   const start = (page - 1) * resultsPerPage + 1;
   const end = (page - 1) * resultsPerPage + dataLength;
@@ -25,7 +28,22 @@ const ProductControls = ({
                 : 'Mostrando 0 de 0 productos'}
             </p>
 
-            <Label className="mr-8 ml-auto">
+            <Label className="ml-4">
+              <Select
+                className="py-3"
+                value={selectedCategory}
+                onChange={handleCategoryChange}
+              >
+                <option value="">Todas las categorías</option>
+                {categories.map((cat) => (
+                  <option key={cat._id} value={cat._id}>
+                    {cat.name}
+                  </option>
+                ))}
+              </Select>
+            </Label>
+
+            <Label className="mr-8 ml-4">
               <Select
                 className="py-3"
                 value={resultsPerPage}

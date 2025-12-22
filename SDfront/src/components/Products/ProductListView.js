@@ -10,12 +10,11 @@ import {
   TableFooter,
   Avatar,
   Badge,
-  Pagination,
   Button,
 } from '@windmill/react-ui';
 import { EyeIcon, EditIcon, TrashIcon } from '../../icons';
 
-const ProductListView = ({ data, totalResults, resultsPerPage, onPageChange, openModal }) => {
+const ProductListView = ({ data, openDeleteModal }) => {
   return (
     <TableContainer className="mb-8">
       <Table>
@@ -54,13 +53,20 @@ const ProductListView = ({ data, totalResults, resultsPerPage, onPageChange, ope
               <TableCell>
                 <div className="flex">
                   <Link to={`/app/product/${product._id}`}>
-                    <Button icon={EyeIcon} className="mr-3" aria-label="Vista previa" />
+                    <Button icon={EyeIcon} className="mr-3" aria-label="Ver Detalles" />
                   </Link>
-                  <Button icon={EditIcon} className="mr-3" layout="outline" aria-label="Editar" />
+                  <Link to={`/app/product/edit/${product._id}`}>
+                    <Button
+                      icon={EditIcon}
+                      className="mr-3"
+                      layout="outline"
+                      aria-label="Editar"
+                    />
+                  </Link>
                   <Button
                     icon={TrashIcon}
                     layout="outline"
-                    onClick={() => openModal(product._id)}
+                    onClick={() => openDeleteModal(product)}
                     aria-label="Eliminar"
                   />
                 </div>
@@ -70,12 +76,6 @@ const ProductListView = ({ data, totalResults, resultsPerPage, onPageChange, ope
         </TableBody>
       </Table>
       <TableFooter>
-        <Pagination
-          totalResults={totalResults}
-          resultsPerPage={resultsPerPage}
-          label="Navegación de tabla"
-          onChange={onPageChange}
-        />
       </TableFooter>
     </TableContainer>
   );

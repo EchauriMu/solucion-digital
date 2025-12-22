@@ -15,11 +15,7 @@ const Chats = () => {
 
   return (
     <div>
-<<<<<<< HEAD
       {!selectedChat && <PageTitle>Conéctate con tus clientes</PageTitle>}
-=======
-      {!selectedChat && <PageTitle>Conecta con tus clientes</PageTitle>}
->>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
       {selectedChat && (
         <div className="flex items-center mt-6">
           <Avatar className="hidden md:inline-flex" src={selectedChat.avatar} />

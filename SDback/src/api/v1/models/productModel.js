@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const productSchema = new mongoose.Schema({
   sku: { 
@@ -38,10 +38,7 @@ const productSchema = new mongoose.Schema({
     type: Boolean, 
     default: true 
   },
-  brand: { 
-    type: String, 
-    default: "ASUS" 
-  },
+
   category: {
     type: String,
     default: "Componentes"
@@ -56,5 +53,4 @@ const productSchema = new mongoose.Schema({
 productSchema.index({ sku: 1, title: 'text' });
 
 const Product = mongoose.model('Product', productSchema);
-
-module.exports = Product;
+export default Product;

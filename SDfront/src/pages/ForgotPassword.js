@@ -31,13 +31,8 @@ function ForgotPassword() {
               </h1>
 
               <Label>
-<<<<<<< HEAD
                 <span>Correo electrónico</span>
                 <Input className="mt-1" placeholder="Jane Doe" />
-=======
-                <span>Correo Electrónico</span>
-                <Input className="mt-1" placeholder="Tu nombre" />
->>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
               </Label>
 
               <Button tag={Link} to="/login" block className="mt-4">

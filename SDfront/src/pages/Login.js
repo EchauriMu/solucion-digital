@@ -44,7 +44,6 @@ function Login() {
           <main className="flex items-center justify-center p-6 sm:p-12 md:w-1/2">
             <div className="w-full">
               <h1 className="mb-4 text-xl font-semibold text-gray-700 dark:text-gray-200">Iniciar Sesión</h1>
-<<<<<<< HEAD
               {error && <p className="text-red-500 text-sm">{error}</p>}
               <Label className="mt-4">
                 <span>Nombre</span>
@@ -55,16 +54,10 @@ function Login() {
                   value={nombre}
                   onChange={(e) => setNombre(e.target.value)}
                 />
-=======
-              <Label>
-                <span>Correo Electrónico</span>
-                <Input className="mt-1" type="email" placeholder="correo@ejemplo.com" />
->>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
               </Label>
 
               <Label className="mt-4">
                 <span>Contraseña</span>
-<<<<<<< HEAD
                 <Input
                   className="mt-1"
                   type="password"
@@ -75,12 +68,6 @@ function Login() {
               </Label>
 
               <Button className="mt-4" block onClick={handleLogin}>
-=======
-                <Input className="mt-1" type="password" placeholder="***************" />
-              </Label>
-
-              <Button className="mt-4" block tag={Link} to="/app">
->>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
                 Iniciar Sesión
               </Button>
 

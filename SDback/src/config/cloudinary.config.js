@@ -10,10 +10,20 @@ cloudinary.config({
   secure: true,
 });
 
-export const uploadImageStream = (buffer) => {
+export const uploadImageStream = (buffer, sku, categoryName) => {
   return new Promise((resolve, reject) => {
+    // Sanitize category for folder name (replace spaces with underscores)
+    const folderName = categoryName ? categoryName.trim().replace(/\s/g, '_') : 'UNCATEGORIZED';
+    const publicId = sku.toUpperCase(); // Use uppercased SKU as public_id
+
     const stream = cloudinary.uploader.upload_stream(
-      { folder: 'products' },
+      { 
+        folder: folderName,
+        public_id: publicId,
+        use_filename: false, // Do not use original filename, use public_id
+        unique_filename: false, 
+        overwrite: true         
+      },
       (error, result) => {
         if (result) {
           resolve(result);

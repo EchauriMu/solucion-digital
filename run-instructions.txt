@@ -1,0 +1,6 @@
+He corregido el error de nuevo con una lógica más segura. Por favor, intenta de nuevo.
+
+**Para el Backend:**
+1. Navega al directorio del backend:
+   cd SDback
+2. Reinicia el servidor de backend para aplicar los cambios.

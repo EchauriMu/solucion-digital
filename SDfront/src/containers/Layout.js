@@ -35,7 +35,7 @@ function Layout() {
                   return route.component ? (
                     <Route
                       key={i}
-                      exact={true}
+                      exact={route.path === "/all-products" ? false : true}
                       path={`/app${route.path}`}
                       render={(props) => <route.component {...props} />}
                     />

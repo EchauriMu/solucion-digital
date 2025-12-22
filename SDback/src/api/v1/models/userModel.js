@@ -13,11 +13,7 @@ const userSchema = new Schema({
     required: true,
     select: false,
   },
-  role: {
-    type: String,
-    default: 'user',
-    enum: ['user', 'admin'],
-  },
+ 
 }, {
   timestamps: true,
   versionKey: false,

@@ -11,53 +11,42 @@ import {
   Badge,
   Pagination,
 } from "@windmill/react-ui";
-import response from "../utils/demo/ordersData";
+import { getOrders } from "../api/orders";
+import LoadingSpinner from "./AccessibleNavigationAnnouncer";
 
 const OrdersTable = ({ resultsPerPage, filter }) => {
   const [page, setPage] = useState(1);
   const [data, setData] = useState([]);
+  const [totalResults, setTotalResults] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // pagination setup
-  const totalResults = response.length;
-
-  // pagination change control
   function onPageChange(p) {
     setPage(p);
   }
 
-  // on page change, load new sliced data
-  // here you would make another server request for new data
   useEffect(() => {
-    // If Filters Applied
-    if (filter === "paid") {
-      setData(
-        response
-          .filter((order) => order.status === "Pagado")
-          .slice((page - 1) * resultsPerPage, page * resultsPerPage)
-      );
-    }
-    if (filter === "un-paid") {
-      setData(
-        response
-          .filter((order) => order.status === "No Pagado")
-          .slice((page - 1) * resultsPerPage, page * resultsPerPage)
-      );
-    }
-    if (filter === "completed") {
-      setData(
-        response
-          .filter((order) => order.status === "Completado")
-          .slice((page - 1) * resultsPerPage, page * resultsPerPage)
-      );
-    }
-
-    // if filters dosent applied
-    if (filter === "all" || !filter) {
-      setData(
-        response.slice((page - 1) * resultsPerPage, page * resultsPerPage)
-      );
-    }
+    setLoading(true);
+    setError(null);
+    getOrders(page, resultsPerPage, filter)
+      .then((response) => {
+        setData(response.orders);
+        setTotalResults(response.total);
+        setLoading(false);
+      })
+      .catch((err) => {
+        setError(err);
+        setLoading(false);
+      });
   }, [page, resultsPerPage, filter]);
+
+  if (loading) {
+    return <LoadingSpinner />;
+  }
+
+  if (error) {
+    return <p>Error: {error.message}</p>;
+  }
 
   return (
     <div>
@@ -67,55 +56,51 @@ const OrdersTable = ({ resultsPerPage, filter }) => {
           <TableHeader>
             <tr>
               <TableCell>Cliente</TableCell>
-<<<<<<< HEAD
               <TableCell>ID de Orden</TableCell>
-=======
-              <TableCell>ID de Pedido</TableCell>
->>>>>>> e70a61756a9f4dad045d20d2df1bd0a828184dcb
               <TableCell>Monto</TableCell>
               <TableCell>Estado</TableCell>
               <TableCell>Fecha</TableCell>
             </tr>
           </TableHeader>
           <TableBody>
-            {data.map((user, i) => (
+            {data.map((order, i) => (
               <TableRow key={i}>
                 <TableCell>
                   <div className="flex items-center text-sm">
-                    <Avatar
+                    {/* <Avatar
                       className="hidden mr-3 md:block"
-                      src={user.avatar}
+                      src={order.client.avatar}
                       alt="User image"
-                    />
+                    /> */}
                     <div>
-                      <p className="font-semibold">{user.name}</p>
+                      <p className="font-semibold">{order.client.name}</p>
                     </div>
                   </div>
                 </TableCell>
                 <TableCell>
-                  <span className="text-sm">#000{i}</span>
+                  <span className="text-sm">{order._id}</span>
                 </TableCell>
                 <TableCell>
-                  <span className="text-sm">$ {user.amount}</span>
+                  <span className="text-sm">$ {order.totalPrice}</span>
                 </TableCell>
                 <TableCell>
                   <Badge
                     type={
-                      user.status === "No Pagado"
+                      order.status === "Pending"
                         ? "danger"
-                        : user.status === "Pagado"
+                        : order.status === "Paid"
                         ? "success"
-                        : user.status === "Completado"
+                        : order.status === "Delivered"
                         ? "warning"
                         : "neutral"
                     }
                   >
-                    {user.status === "Un-paid" ? "Sin Pagar" : user.status === "Paid" ? "Pagado" : user.status === "Completed" ? "Completado" : user.status}
+                    {order.status}
                   </Badge>
                 </TableCell>
                 <TableCell>
                   <span className="text-sm">
-                    {new Date(user.date).toLocaleDateString()}
+                    {new Date(order.createdAt).toLocaleDateString()}
                   </span>
                 </TableCell>
               </TableRow>
